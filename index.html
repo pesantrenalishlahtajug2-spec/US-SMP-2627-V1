@@ -748,18 +748,40 @@
         </div>
         <div class="form-group">
           <label><i class="fa-solid fa-lock"></i> Password</label>
-          <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan Password" required autocomplete="current-password">
-        </div>
-        <button type="submit" class="btn btn-primary btn-block" style="padding:12px; font-size:15px; margin-top:8px;">
-          <i class="fa-solid fa-right-to-bracket"></i> Masuk Aplikasi
-        </button>
-      </form>
+          <div class="input-wrapper" style="position: relative;">
+            <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan Password" required autocomplete="current-password" oninput="checkPasswordStrength()">
+            <span class="toggle-password" id="togglePassword" title="Tampilkan/Sembunyikan password" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); cursor: pointer; font-size: 18px; user-select: none; color: var(--text-muted);">👁️</span>
+          </div>
 
-      <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--border); font-size:12px; color:var(--text-muted);">
-        Gunakan akun Guru untuk mengelola ujian atau NIS/Username Siswa untuk mengikuti ujian.
-      </div>
-    </div>
-  </div>
+          <!-- === CEKLIS SYARAT PASSWORD === -->
+          <div id="passwordChecklist" style="margin-top: 10px; display: none; text-align: left;">
+            <div style="height: 5px; background: #e2e8f0; border-radius: 3px; margin-bottom: 10px; overflow: hidden;">
+              <div id="strengthBar" style="height: 100%; width: 0; border-radius: 3px; transition: all 0.3s ease;"></div>
+            </div>
+            <div id="strengthText" style="font-size: 12px; margin-bottom: 8px; min-height: 18px;"></div>
+            
+            <div id="chk-length" style="display: flex; align-items: center; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">
+              <span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #ccc; margin-right: 8px; font-size: 11px; color: #999; transition: all 0.2s;">✓</span>
+              Minimal 8 karakter
+            </div>
+            <div id="chk-uppercase" style="display: flex; align-items: center; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">
+              <span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #ccc; margin-right: 8px; font-size: 11px; color: #999; transition: all 0.2s;">✓</span>
+              Mengandung huruf besar (A-Z)
+            </div>
+            <div id="chk-lowercase" style="display: flex; align-items: center; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">
+              <span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #ccc; margin-right: 8px; font-size: 11px; color: #999; transition: all 0.2s;">✓</span>
+              Mengandung huruf kecil (a-z)
+            </div>
+            <div id="chk-number" style="display: flex; align-items: center; font-size: 12px; color: var(--text-muted); margin-bottom: 4px;">
+              <span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #ccc; margin-right: 8px; font-size: 11px; color: #999; transition: all 0.2s;">✓</span>
+              Mengandung angka (0-9)
+            </div>
+            <div id="chk-special" style="display: flex; align-items: center; font-size: 12px; color: var(--text-muted);">
+              <span style="display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid #ccc; margin-right: 8px; font-size: 11px; color: #999; transition: all 0.2s;">✓</span>
+              Mengandung simbol spesial (!@#$%^&*)
+            </div>
+          </div>
+        </div>
 
   <!-- =====================================================================
        2. VIEW: DASHBOARD & PANEL PENGELOLA GURU (ADMINISTRATOR)
